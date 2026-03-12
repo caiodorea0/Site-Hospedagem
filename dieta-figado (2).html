@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardápios Fígado Limpo — Protocolo Nutricional</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1a3a2a;
+    --green-mid: #2d5a3f;
+    --green-fresh: #4a8c5c;
+    --green-light: #7ab893;
+    --cream: #f5f0e8;
+    --cream-dark: #ede5d0;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --white: #fdfcf8;
+    --text-dark: #1c2b22;
+    --text-mid: #3d5445;
+    --text-light: #6b8775;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--green-deep);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px 60px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(74,140,92,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 100% 50%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 900;
+    color: var(--white);
+    text-align: center;
+    line-height: 1.12;
+    max-width: 820px;
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green-light);
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(245,240,232,0.75);
+    text-align: center;
+    max-width: 540px;
+    line-height: 1.65;
+    margin-bottom: 40px;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--green-deep);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    padding: 18px 38px;
+    border-radius: 6px;
+    text-decoration: none;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.35);
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(201,168,76,0.5);
+  }
+
+  .hero-cta svg { width: 18px; height: 18px; }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(245,240,232,0.4);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(245,240,232,0.4), transparent);
+    animation: scrollAnim 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollAnim {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.6); opacity: 0.4; }
+  }
+
+  /* ─── PAIN POINTS ─── */
+  .pain {
+    background: var(--cream);
+    padding: 100px 24px;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green-fresh);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--green-deep);
+    line-height: 1.2;
+    margin-bottom: 56px;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .pain-card {
+    background: var(--white);
+    padding: 40px 36px;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .pain-card:hover { background: var(--green-deep); }
+  .pain-card:hover .pain-q,
+  .pain-card:hover .pain-a { color: var(--white); }
+  .pain-card:hover .pain-icon { background: rgba(255,255,255,0.1); }
+  .pain-card:hover .pain-num { color: rgba(255,255,255,0.2); }
+
+  .pain-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--cream-dark);
+    line-height: 1;
+    margin-bottom: -16px;
+    transition: color 0.3s;
+  }
+
+  .pain-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 14px;
+    line-height: 1.35;
+    transition: color 0.3s;
+  }
+
+  .pain-a {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+    transition: color 0.3s;
+  }
+
+  /* ─── SOLUTION / WHAT YOU GET ─── */
+  .solution {
+    background: var(--green-deep);
+    padding: 100px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .solution::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .solution .section-label { color: var(--gold-light); }
+  .solution .section-title { color: var(--white); margin-bottom: 64px; }
+
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+  }
+
+  .item-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 36px;
+    position: relative;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .item-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(201,168,76,0.35);
+  }
+
+  .item-icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .item-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .item-desc {
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.65);
+    line-height: 1.65;
+  }
+
+  .item-tag {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  /* ─── FOR WHO ─── */
+  .forwho {
+    padding: 100px 24px;
+    background: var(--white);
+  }
+
+  .forwho-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .forwho-inner { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  .check-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .check-list li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    font-size: 0.97rem;
+    color: var(--text-mid);
+    line-height: 1.55;
+  }
+
+  .check-list .check {
+    width: 22px; height: 22px;
+    min-width: 22px;
+    background: var(--green-fresh);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .check-list .check svg {
+    width: 11px; height: 11px;
+    color: white;
+  }
+
+  .check-list strong { color: var(--green-deep); }
+
+  .forwho-visual {
+    background: var(--green-deep);
+    border-radius: 4px;
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .forwho-visual::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,140,92,0.3), transparent 70%);
+  }
+
+  .visual-stat {
+    margin-bottom: 36px;
+    position: relative;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.6);
+    margin-top: 6px;
+  }
+
+  .stat-bar {
+    height: 2px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    margin-top: 12px;
+    overflow: hidden;
+  }
+
+  .stat-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    animation: fillBar 2s ease-out forwards;
+  }
+
+  @keyframes fillBar {
+    from { width: 0; }
+  }
+
+  /* ─── TEAM ─── */
+  .team {
+    background: var(--cream);
+    padding: 100px 24px;
+  }
+
+  .team-intro {
+    max-width: 640px;
+    margin: 0 auto 64px;
+    text-align: center;
+  }
+
+  .team-intro p {
+    font-size: 1rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-top: 16px;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto 64px;
+  }
+
+  .team-card {
+    background: var(--white);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .team-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 48px rgba(26,58,42,0.1);
+  }
+
+  .team-avatar {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .team-avatar svg {
+    width: 70%;
+    height: 70%;
+  }
+
+  .team-info { padding: 24px 28px 28px; }
+
+  .team-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 4px;
+  }
+
+  .team-role {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green-fresh);
+    margin-bottom: 14px;
+  }
+
+  .team-spec {
+    font-size: 0.87rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .team-tag {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  .team-quote-block {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--green-deep);
+    border-radius: 4px;
+    padding: 52px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .team-quote-block::before {
+    content: '"';
+    position: absolute;
+    top: -20px; left: 32px;
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+  }
+
+  .tqb-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    color: var(--white);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .tqb-source {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .tqb-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--green-fresh);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .tqb-label {
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.5);
+  }
+
+  .tqb-name {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: rgba(245,240,232,0.9);
+  }
+
+  @media (max-width: 640px) {
+    .team-quote-block { padding: 36px 28px; }
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials {
+    background: var(--green-deep);
+    padding: 100px 24px;
+  }
+
+  .testimonials .section-label { color: var(--gold-light); }
+  .testimonials .section-title { color: var(--white); margin-bottom: 64px; }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto 48px;
+  }
+
+  .testi-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 32px;
+  }
+
+  .testi-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+
+  .testi-stars span { color: var(--gold); font-size: 0.9rem; }
+
+  .testi-text {
+    font-size: 0.93rem;
+    color: rgba(245,240,232,0.85);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .testi-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--green-fresh);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .testi-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .testi-meta {
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.4);
+    margin-top: 2px;
+  }
+
+  /* ─── FAQ ─── */
+  .faq {
+    background: var(--white);
+    padding: 100px 24px;
+  }
+
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--cream-dark);
+    padding: 28px 0;
+  }
+
+  .faq-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--green-deep);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 16px;
+    user-select: none;
+  }
+
+  .faq-q:hover { color: var(--green-fresh); }
+
+  .faq-toggle {
+    width: 24px; height: 24px;
+    min-width: 24px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: var(--green-fresh);
+    margin-top: 2px;
+    transition: background 0.2s, transform 0.3s;
+  }
+
+  .faq-item.open .faq-toggle { background: var(--green-fresh); color: white; transform: rotate(45deg); }
+
+  .faq-a {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding-top 0.3s;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 300px;
+    padding-top: 16px;
+  }
+
+  /* ─── PRICE ─── */
+  .price {
+    background: var(--cream);
+    padding: 100px 24px;
+  }
+
+  .price-card {
+    max-width: 620px;
+    margin: 0 auto;
+    background: var(--green-deep);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(26,58,42,0.3);
+  }
+
+  .price-header {
+    background: var(--green-mid);
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  @media (max-width: 560px) {
+    .price-header { flex-direction: column; text-align: center; }
+  }
+
+  .price-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .price-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .price-amount {
+    text-align: right;
+  }
+
+  .price-from {
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.4);
+    text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+
+  .price-now {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .price-now small { font-size: 1.4rem; vertical-align: super; }
+
+  .price-body { padding: 40px 48px; }
+
+  .price-includes {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  .price-includes li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.8);
+    line-height: 1.5;
+  }
+
+  .pi-check {
+    color: var(--gold-light);
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .buy-btn {
+    display: block;
+    width: 100%;
+    background: var(--gold);
+    color: var(--green-deep);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    padding: 20px;
+    border-radius: 6px;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+  }
+
+  .buy-btn:hover {
+    transform: translateY(-2px);
+    background: var(--gold-light);
+    box-shadow: 0 14px 36px rgba(201,168,76,0.45);
+  }
+
+  .price-guarantee {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+    padding: 20px 24px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .guarantee-icon { font-size: 1.8rem; flex-shrink: 0; }
+
+  .guarantee-text {
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.55;
+  }
+
+  .guarantee-text strong { color: rgba(245,240,232,0.9); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--green-deep);
+    padding: 40px 24px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  footer p {
+    font-size: 0.78rem;
+    color: rgba(245,240,232,0.35);
+    line-height: 1.7;
+  }
+
+  /* ─── STICKY BAR ─── */
+  .sticky-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--gold);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    z-index: 100;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+  }
+
+  .sticky-bar.visible { transform: translateY(0); }
+
+  .sticky-bar p {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--green-deep);
+  }
+
+  .sticky-bar a {
+    background: var(--green-deep);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 10px 22px;
+    border-radius: 4px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+
+  .sticky-bar a:hover { background: var(--green-mid); }
+
+  @media (max-width: 480px) {
+    .sticky-bar { flex-direction: column; gap: 10px; }
+    .price-body { padding: 32px 28px; }
+    .price-header { padding: 24px 28px; }
+  }
+
+  /* ─── UTILITY ─── */
+  .text-center { text-align: center; }
+  .mb-sm { margin-bottom: 24px; }
+  .timer {
+    font-size: 0.88rem;
+    color: rgba(245,240,232,0.6);
+    text-align: center;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .timer span { color: var(--gold-light); font-weight: 600; }
+
+  /* ─── DECORATIVE DIVIDER ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 200px;
+    margin: 0 auto 16px;
+    opacity: 0.3;
+  }
+
+  .divider-line { flex: 1; height: 1px; background: currentColor; }
+  .divider-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+</style>
+<script>
+  window.pixelId = "69b316531664228e117d3dc4";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+</script>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-badge">Criado por nutricionista especializada</div>
+
+  <h1>Siga 2 semanas estes cardápios e diga adeus à <em>gordura no fígado</em> e à barriga inchada</h1>
+
+  <p class="hero-sub">
+    Um plano passo a passo — café da manhã, almoço e jantar — desenhado para limpar seu fígado naturalmente, acabar com o cansaço e o inchaço. Sem remédios, sem dietas malucas.
+  </p>
+
+  <a href="#preco" class="hero-cta">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Quero meus cardápios agora
+  </a>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>rolar</span>
+  </div>
+</section>
+
+<!-- ─── PAIN POINTS ─── -->
+<section class="pain">
+  <div class="container">
+    <div class="text-center mb-sm reveal">
+      <span class="section-label">você se identifica?</span>
+      <h2 class="section-title">Esses problemas parecem familiares?</h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <div class="pain-num">01</div>
+        <h3 class="pain-q">Cuida da alimentação, mas a gordura no fígado não diminui?</h3>
+        <p class="pain-a">Isso não é culpa sua. O problema está na falta de uma alimentação específica para limpar o fígado — equilibrada, saborosa e correta.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-1">
+        <div class="pain-num">02</div>
+        <h3 class="pain-q">Vive cansado, inchado e com digestão pesada?</h3>
+        <p class="pain-a">A energia some, a barriga incha e o humor fica afetado. Isso acontece com quem tem gordura no fígado — o culpado é o tipo de comida que parece inofensivo.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-2">
+        <div class="pain-num">03</div>
+        <h3 class="pain-q">Confuso sobre o que pode ou não comer?</h3>
+        <p class="pain-a">Cada lugar diz uma coisa. Ovo pode? Não pode? Existe um caminho seguro — cardápios feitos para limpar o fígado sem abrir mão do sabor.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-3">
+        <div class="pain-num">04</div>
+        <h3 class="pain-q">Já tentou várias dietas e acabou desistindo?</h3>
+        <p class="pain-a">O problema não é falta de força de vontade — é a forma errada de fazer dieta. O segredo está em combinar os alimentos certos para desintoxicar o fígado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHAT YOU GET ─── -->
+<section class="solution">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">o que você recebe hoje</span>
+      <h2 class="section-title">Tudo pronto para você seguir</h2>
+    </div>
+    <div class="items-grid">
+      <div class="item-card reveal">
+        <span class="item-icon">🥗</span>
+        <div class="item-title">Cardápios Fígado Limpo</div>
+        <p class="item-desc">Mais de 120 cardápios prontos e saborosos para café da manhã, almoço, jantar e lanches. Feitos por nutricionista especializada — é só seguir.</p>
+        <span class="item-tag">+120 refeições</span>
+      </div>
+      <div class="item-card reveal reveal-delay-1">
+        <span class="item-icon">📅</span>
+        <div class="item-title">Plano Semanal de Alimentação</div>
+        <p class="item-desc">Um modelo simples para organizar suas refeições da semana inteira. Chega de ficar perdido sem saber o que comer. É só seguir.</p>
+        <span class="item-tag">Rotina organizada</span>
+      </div>
+      <div class="item-card reveal reveal-delay-2">
+        <span class="item-icon">✅</span>
+        <div class="item-title">Lista: O que Limpa x O que Destrói</div>
+        <p class="item-desc">Descubra exatamente quais alimentos ajudam seu fígado a se recuperar — e quais estão piorando sua esteatose sem você saber. Essa lista sozinha já vale o investimento.</p>
+        <span class="item-tag">Guia completo</span>
+      </div>
+      <div class="item-card reveal">
+        <span class="item-icon">🔄</span>
+        <div class="item-title">Lista de Substituições Inteligentes</div>
+        <p class="item-desc">Faltou algum ingrediente? Sem problema. Adapte qualquer refeição com o que tem em casa — sem comprometer a saúde do seu fígado.</p>
+        <span class="item-tag">Nunca saia do plano</span>
+      </div>
+      <div class="item-card reveal reveal-delay-1">
+        <span class="item-icon">⚡</span>
+        <div class="item-title">Guia Anti-Inflamatório + Energia Natural</div>
+        <p class="item-desc">Recupere sua disposição e reduza a inflamação do organismo com alimentos acessíveis e estratégias simples do dia a dia.</p>
+        <span class="item-tag">Bônus exclusivo</span>
+      </div>
+      <div class="item-card reveal reveal-delay-2">
+        <span class="item-icon">♾️</span>
+        <div class="item-title">Acesso Vitalício</div>
+        <p class="item-desc">Consulte sempre que precisar, para sempre. Recebe o acesso diretamente no WhatsApp e e-mail logo após o pagamento ser confirmado.</p>
+        <span class="item-tag">Acesso imediato</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOR WHO ─── -->
+<section class="forwho">
+  <div class="forwho-inner">
+    <div class="reveal">
+      <span class="section-label">ideal para você</span>
+      <h2 class="section-title" style="margin-bottom: 36px;">Este guia foi feito especialmente para quem:</h2>
+      <ul class="check-list">
+        <li>
+          <div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <span>Descobriu <strong>esteatose hepática (grau 1, 2 ou 3)</strong> e não sabe o que comer para melhorar</span>
+        </li>
+        <li>
+          <div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <span>Está cansado de <strong>pesquisar na internet</strong> e encontrar informações confusas e contraditórias</span>
+        </li>
+        <li>
+          <div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <span>Quer um <strong>cardápio PRONTO</strong>, fácil de seguir, sem precisar pensar no que comer</span>
+        </li>
+        <li>
+          <div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <span>Deseja <strong>limpar o fígado</strong>, desinchar, ter mais energia e ver resultado no próximo exame</span>
+        </li>
+        <li>
+          <div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <span>Quer reverter a esteatose de forma <strong>natural, sem remédios</strong> e sem dietas malucas</span>
+        </li>
+      </ul>
+    </div>
+    <div class="forwho-visual reveal reveal-delay-1">
+      <div class="visual-stat">
+        <div class="stat-num">+5.000</div>
+        <div class="stat-label">pacientes que reverteram a esteatose hepática</div>
+        <div class="stat-bar"><div class="stat-fill" style="width: 92%"></div></div>
+      </div>
+      <div class="visual-stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">anos de experiência clínica especializada</div>
+        <div class="stat-bar"><div class="stat-fill" style="width: 80%"></div></div>
+      </div>
+      <div class="visual-stat" style="margin-bottom: 0;">
+        <div class="stat-num">2 sem.</div>
+        <div class="stat-label">para começar a sentir a diferença seguindo o protocolo</div>
+        <div class="stat-bar"><div class="stat-fill" style="width: 100%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section class="testimonials" id="depoimentos">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="section-label">resultados reais</span>
+      <h2 class="section-title">Pessoas reais já estão limpando o fígado</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Descobri que tinha esteatose grau 2 e fiquei desesperada. Com o protocolo da Dra. Mônica, em menos de um mês já senti diferença. Mais energia, menos inchaço. No próximo exame veio a confirmação: grau 1!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SM</div>
+          <div>
+            <div class="testi-name">Sandra M.</div>
+            <div class="testi-meta">Esteatose grau 2 → revertida</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"O que mais gostei é que não precisei cortar tudo o que gosto. Os cardápios são gostosos! Perdi 4kg, desinchei e o médico ficou impressionado com o resultado do exame."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RF</div>
+          <div>
+            <div class="testi-name">Roberto F.</div>
+            <div class="testi-meta">Perdeu 4kg + exame normalizado</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Já tinha tentado várias dietas e desistia em dias. Com esse guia eu consegui manter porque é fácil de seguir. Minha barriga desinchei e voltei a ter disposição para trabalhar e cuidar dos filhos."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">CA</div>
+          <div>
+            <div class="testi-name">Carla A.</div>
+            <div class="testi-meta">Disposição recuperada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center reveal" style="color: rgba(245,240,232,0.5); font-size: 0.85rem; margin-top: 8px;">
+      Todos os dias recebemos novas mensagens de pessoas que conseguiram reverter a esteatose, desinchar e recuperar a energia.
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICE ─── -->
+<section class="price" id="preco">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom: 48px;">
+      <span class="section-label">oferta especial</span>
+      <h2 class="section-title">Comece hoje com o valor promocional</h2>
+    </div>
+
+    <div class="price-card reveal">
+      <div class="price-header">
+        <div>
+          <div class="price-label">Cardápios Fígado Limpo</div>
+          <div class="price-name">Protocolo Completo<br>+ Todos os Bônus</div>
+        </div>
+        <div class="price-amount">
+          <div class="price-from">De R$ 67,99</div>
+          <div class="price-now"><small>R$</small>20<small>,99</small></div>
+        </div>
+      </div>
+      <div class="price-body">
+        <ul class="price-includes">
+          <li><span class="pi-check">✓</span> +120 cardápios para café da manhã, almoço, jantar e lanches</li>
+          <li><span class="pi-check">✓</span> Plano semanal Fígado Limpo — rotina organizada sem esforço</li>
+          <li><span class="pi-check">✓</span> Lista: Alimentos que LIMPAM o Fígado</li>
+          <li><span class="pi-check">✓</span> Lista: Alimentos PROIBIDOS que destroem seu fígado</li>
+          <li><span class="pi-check">✓</span> Guia de Substituições Inteligentes</li>
+          <li><span class="pi-check">✓</span> Guia Anti-Inflamatório + Energia Natural</li>
+          <li><span class="pi-check">✓</span> Acesso vitalício — consulte sempre que precisar</li>
+          <li><span class="pi-check">✓</span> Entrega direta no WhatsApp e E-mail</li>
+        </ul>
+
+        <a href="https://www.ggcheckout.com/checkout/v2/lqPqflkDWZ9UHGKaoQ4o" class="buy-btn">
+          💙 Garantir minha oferta agora
+        </a>
+
+        <div class="timer">
+          ⏳ Oferta expira em: <span id="countdown">15:00</span>
+        </div>
+
+        <div class="price-guarantee">
+          <div class="guarantee-icon">🛡️</div>
+          <div class="guarantee-text">
+            <strong>Garantia incondicional de 7 dias.</strong> Você tem até 7 dias para testar 100% gratuito. Se por qualquer motivo não ficar satisfeito, devolvemos 100% do seu investimento. Sem perguntas, sem burocracia.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section class="faq">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom: 56px;">
+      <span class="section-label">dúvidas frequentes</span>
+      <h2 class="section-title">Perguntas que sempre aparecem</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Os ingredientes são caros?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Não! Usamos ingredientes simples e acessíveis, que você encontra no mercado perto de casa. O guia foi pensado para ser prático e econômico para a realidade do dia a dia.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          As receitas ficam realmente gostosas?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Sim! São pratos saborosos, fáceis de fazer e pensados para ajudar a limpar o fígado sem abrir mão do prazer de comer bem. Você não vai sentir que está "de dieta".</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Preciso ter experiência na cozinha?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Não! As receitas têm passo a passo simples, com tempo de preparo curto e instruções claras para iniciantes. Qualquer pessoa consegue seguir.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Quando vou receber o acesso?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">A liberação é automática. Você recebe o acesso no e-mail e WhatsApp assim que o pagamento for confirmado — em minutos para cartão e PIX.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Funciona para todos os graus de esteatose?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Sim. O protocolo foi desenvolvido para ajudar quem tem esteatose hepática grau 1, 2 ou 3. A alimentação correta é o melhor caminho para reverter o quadro em qualquer estágio.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <p>© 2026 Cardápios Fígado Limpo — Dra. Mônica Miranda<br>
+  Este produto é um guia digital de alimentação e não substitui o acompanhamento médico ou nutricional.<br>
+  Sempre consulte seu médico ou nutricionista.</p>
+</footer>
+
+<!-- ─── STICKY CTA ─── -->
+<div class="sticky-bar" id="stickyBar">
+  <p>🔥 Oferta especial — R$20,99 hoje</p>
+  <a href="https://www.ggcheckout.com/checkout/v2/lqPqflkDWZ9UHGKaoQ4o">Garantir minha oferta</a>
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => io.observe(r));
+
+  // Sticky bar
+  const sticky = document.getElementById('stickyBar');
+  window.addEventListener('scroll', () => {
+    sticky.classList.toggle('visible', window.scrollY > 600);
+  });
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Countdown
+  let secs = 15 * 60;
+  const cd = document.getElementById('countdown');
+  setInterval(() => {
+    if (secs <= 0) { cd.textContent = '00:00'; return; }
+    secs--;
+    const m = Math.floor(secs / 60).toString().padStart(2, '0');
+    const s = (secs % 60).toString().padStart(2, '0');
+    cd.textContent = m + ':' + s;
+  }, 1000);
+</script>
+</body>
+</html>
